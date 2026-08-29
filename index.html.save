@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111114">
+<meta name="description" content="PayNow — conta digital, Pix, boleto e cartões.">
+<title>PayNow · Sua conta digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BIBLIOTECA DE ÍCONES (SVG sprite) ============ -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 2.6 21.4 12 12 21.4 2.6 12z"/><path d="M8.2 8.2 12 12l3.8-3.8M8.2 15.8 12 12l3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M3 4h2v16H3zm3.5 0h1v16h-1zM9 4h2v16H9zm3.5 0h1v16h-1zM15 4h2v16h-2zm3.5 0h1v16h-1zM21 4h1v16h-1z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1H2zm0 4h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm3 5h5v2H5z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.2 10 7-1 2.8-5 7-10 7S3 14.8 2 12c1-2.8 5-7 10-7m0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 2.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3.3 2 22 20.7 20.7 22l-3.2-3.2c-1.7.8-3.5 1.2-5.5 1.2-5 0-9-4.2-10-8 .5-1.4 1.7-3.2 3.4-4.7L2 3.3zM7 8.6c-1.2 1-2.1 2.2-2.6 3.4C5.6 14.4 8.6 17 12 17c1.3 0 2.5-.3 3.6-.8l-1.8-1.8a4 4 0 0 1-5.2-5.2zM12 5c5 0 9 4.2 10 7-.5 1.3-1.5 2.8-2.9 4.1l-2.4-2.4A4 4 0 0 0 10.3 8L8.6 6.3C9.7 5.5 10.8 5 12 5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10m0-13.5a1 1 0 0 1 1 1V6a1 1 0 1 1-2 0V4.5a1 1 0 0 1 1-1m0 15a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1M3.5 12a1 1 0 0 1 1-1H6a1 1 0 1 1 0 2H4.5a1 1 0 0 1-1-1m14.5 0a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H19a1 1 0 0 1-1-1M5.6 5.6a1 1 0 0 1 1.4 0l1 1a1 1 0 0 1-1.4 1.4l-1-1a1 1 0 0 1 0-1.4m10.4 10.4a1 1 0 0 1 1.4 0l1 1a1 1 0 0 1-1.4 1.4l-1-1a1 1 0 0 1 0-1.4m2.4-10.4a1 1 0 0 1 0 1.4l-1 1A1 1 0 0 1 16 6.6l1-1a1 1 0 0 1 1.4 0M8 16a1 1 0 0 1 0 1.4l-1 1a1 1 0 0 1-1.4-1.4l1-1a1 1 0 0 1 1.4 0"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.8 8.8 0 0 0-1.5.6 9 9 0 1 0 12.7 11.7c.2-.5.4-1 .6-1.5z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 4 5 11h4v9h6v-9h4z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 20 5 13h4V4h6v9h4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 3 3 7h3v9h2V7h3zm10 18 4-4h-3V8h-2v9h-3z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7-1.4-1.4L13.2 12 7.6 6.4z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7 1.4-1.4L10.8 12l5.6-5.6z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 5.7 18.3l-1.4-1.4L10.6 12 4.3 5.7l1.4-1.4L12 10.6l4.9-4.9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9.6 16.2 5.4 12l-1.4 1.4 5.6 5.6L20.4 8.2 19 6.8z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 2h10a2 2 0 0 1 2 2v12h-2V4H8zM4 6h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M14 2a8 8 0 0 0-7.6 10.5L2 17v5h5v-3h3v-3h2.2A8 8 0 1 0 14 2m3 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6.5c0 4.6 3.4 8.9 8 10.5 4.6-1.6 8-5.9 8-10.5V5zm-1 13-3.5-3.5L9 10l2 2 4.5-4.5L17 9z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h12v2H5v12h14v-3h-5a3 3 0 0 1 0-6h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm11 6a1 1 0 1 0 0 2h6v-2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 1-4.2 12.6l-3.1 3.1-1.4-1.4 3.1-3.1A7 7 0 0 1 10 3m0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10m0 2c-4.4 0-8 2.7-8 6v2h16v-2c0-3.3-3.6-6-8-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<!-- ============ CABEÇALHO ============ -->
+<header class="topbar">
+  <div class="topbar__inner">
+
+    <a class="brand" href="#" data-go="home" aria-label="PayNow, ir para o início">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13.6 2 5 13.4h5.2L9.4 22 19 10.2h-5.6z"/></svg>
+      </span>
+      <span class="brand__name">Pay<em>Now</em></span>
+    </a>
+
+    <div class="topbar__actions">
+      <button class="userchip" id="userSwitch" type="button" aria-label="Trocar de usuário">
+        <span class="userchip__av" id="chipAvatar">AR</span>
+        <span class="userchip__txt">
+          <strong id="chipName">Ana Ramos</strong>
+          <small>Trocar conta</small>
+        </span>
+        <svg class="ico ico--xs userchip__ico"><use href="#i-swap"></use></svg>
+      </button>
+
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Alternar tema" aria-pressed="false">
+        <svg class="ico ico--sun"><use href="#i-sun"></use></svg>
+        <svg class="ico ico--moon"><use href="#i-moon"></use></svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- ============ NAVEGAÇÃO LATERAL (desktop) ============ -->
+  <aside class="sidenav" aria-label="Navegação principal">
+    <nav class="sidenav__list">
+      <button class="navitem is-active" data-go="home"><svg class="ico"><use href="#i-home"></use></svg><span>Início</span></button>
+      <button class="navitem" data-go="pix"><svg class="ico"><use href="#i-pix"></use></svg><span>Área Pix</span></button>
+      <button class="navitem" data-go="pagar"><svg class="ico"><use href="#i-barcode"></use></svg><span>Pagar</span></button>
+      <button class="navitem" data-go="cartoes"><svg class="ico"><use href="#i-card"></use></svg><span>Cartões</span></button>
+      <button class="navitem" data-go="extrato"><svg class="ico"><use href="#i-list"></use></svg><span>Extrato</span></button>
+    </nav>
+    <div class="sidenav__foot">
+      <svg class="ico ico--xs"><use href="#i-shield"></use></svg>
+      <p>Protótipo acadêmico · Sprint 1<br><span>Nenhum dado real é processado.</span></p>
+    </div>
+  </aside>
+
+  <!-- ============ CONTEÚDO ============ -->
+  <main id="main" class="content">
+
+    <!-- ---------- INÍCIO ---------- -->
+    <section class="view is-active" id="view-home" aria-labelledby="t-home">
+      <div class="greet">
+        <span class="greet__av" id="homeAvatar">AR</span>
+        <div>
+          <p class="greet__hi" id="greetHi">Olá,</p>
+          <h1 class="greet__name" id="t-home">Ana</h1>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <div class="home-grid__main">
+
+          <!-- Cartão de saldo — elemento assinatura -->
+          <article class="balance">
+            <div class="balance__glow" aria-hidden="true"></div>
+            <div class="balance__head">
+              <span class="balance__label">Saldo disponível</span>
+              <button class="eye" id="eyeBtn" type="button" aria-pressed="false" aria-label="Esconder saldo">
+                <svg class="ico ico--open"><use href="#i-eye"></use></svg>
+                <svg class="ico ico--shut"><use href="#i-eye-off"></use></svg>
+              </button>
+            </div>
+            <p class="balance__value" id="balanceValue" aria-live="polite">R$ 0,00</p>
+            <div class="balance__mask" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="balance__foot">
+              <span>Ag. <b>0001</b></span>
+              <span class="dot" aria-hidden="true"></span>
+              <span>Conta <b id="acctNumber">—</b></span>
+            </div>
+          </article>
+
+          <!-- Ações rápidas -->
+          <nav class="quick" aria-label="Ações rápidas">
+            <button class="quick__item" data-action="pix-enviar"><span class="quick__ico"><svg class="ico"><use href="#i-pix"></use></svg></span>Pix</button>
+            <button class="quick__item" data-action="transferir"><span class="quick__ico"><svg class="ico"><use href="#i-up"></use></svg></span>Transferir</button>
+            <button class="quick__item" data-action="pagar-boleto"><span class="quick__ico"><svg class="ico"><use href="#i-barcode"></use></svg></span>Pagar</button>
+            <button class="quick__item" data-action="depositar"><span class="quick__ico"><svg class="ico"><use href="#i-down"></use></svg></span>Depositar</button>
+            <button class="quick__item" data-action="add-card"><span class="quick__ico"><svg class="ico"><use href="#i-card"></use></svg></span>Cartões</button>
+            <button class="quick__item" data-action="pix-cobrar"><span class="quick__ico"><svg class="ico"><use href="#i-qr"></use></svg></span>Cobrar</button>
+          </nav>
+
+          <!-- Cartão de crédito resumido -->
+          <article class="panel creditcard-summary">
+            <header class="panel__head">
+              <h2>Cartão de crédito</h2>
+              <button class="linkbtn" data-go="cartoes">Ver fatura <svg class="ico ico--xs"><use href="#i-chevron"></use></svg></button>
+            </header>
+            <p class="cc-sum__label">Fatura atual</p>
+            <p class="cc-sum__value" data-sensitive id="ccInvoice">R$ 0,00</p>
+            <div class="meter"><span id="ccMeterFill"></span></div>
+            <p class="cc-sum__limit">Limite disponível <b data-sensitive id="ccAvailable">R$ 0,00</b> de <b id="ccLimit">R$ 0,00</b></p>
+          </article>
+
+        </div>
+
+        <div class="home-grid__side">
+          <section class="panel">
+            <header class="panel__head">
+              <h2>Atividade recente</h2>
+              <button class="linkbtn" data-go="extrato">Ver tudo <svg class="ico ico--xs"><use href="#i-chevron"></use></svg></button>
+            </header>
+            <ul class="txlist" id="recentList"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- PIX ---------- -->
+    <section class="view" id="view-pix" aria-labelledby="t-pix">
+      <h1 class="view__title" id="t-pix">Área Pix</h1>
+      <p class="view__sub">Transferências instantâneas, 24 horas por dia.</p>
+
+      <div class="tabs" role="tablist" aria-label="Seções do Pix">
+        <button class="tab is-active" role="tab" aria-selected="true" data-tab="pix-enviar">Enviar</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="pix-cobrar">Cobrar</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="pix-chaves">Minhas chaves</button>
+      </div>
+
+      <div class="tabpanel is-active" id="pane-pix-enviar" role="tabpanel">
+        <div class="cardgrid">
+          <button class="bigcard" data-action="pix-enviar">
+            <span class="bigcard__ico"><svg class="ico"><use href="#i-pix"></use></svg></span>
+            <strong>Pagar com chave Pix</strong>
+            <small>CPF, e-mail, celular ou chave aleatória</small>
+          </button>
+          <button class="bigcard" data-action="transferir">
+            <span class="bigcard__ico"><svg class="ico"><use href="#i-user"></use></svg></span>
+            <strong>Enviar para um contato</strong>
+            <small>Contas PayNow salvas</small>
+          </button>
+        </div>
+        <section class="panel">
+          <header class="panel__head"><h2>Contatos frequentes</h2></header>
+          <ul class="contacts" id="contactList"></ul>
+        </section>
+      </div>
+
+      <div class="tabpanel" id="pane-pix-cobrar" role="tabpanel">
+        <div class="cardgrid">
+          <button class="bigcard" data-action="pix-cobrar">
+            <span class="bigcard__ico"><svg class="ico"><use href="#i-qr"></use></svg></span>
+            <strong>Gerar QR Code</strong>
+            <small>Crie uma cobrança com valor definido</small>
+          </button>
+          <button class="bigcard" data-action="depositar">
+            <span class="bigcard__ico"><svg class="ico"><use href="#i-down"></use></svg></span>
+            <strong>Depositar via Pix</strong>
+            <small>Adicione saldo à sua conta</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="pane-pix-chaves" role="tabpanel">
+        <section class="panel">
+          <header class="panel__head">
+            <h2>Chaves cadastradas</h2>
+            <button class="btn btn--ghost btn--sm" data-action="add-key"><svg class="ico ico--xs"><use href="#i-plus"></use></svg> Nova chave</button>
+          </header>
+          <ul class="keylist" id="keyList"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ---------- PAGAR ---------- -->
+    <section class="view" id="view-pagar" aria-labelledby="t-pagar">
+      <h1 class="view__title" id="t-pagar">Pagar</h1>
+      <p class="view__sub">Boletos, contas de consumo e cobranças.</p>
+
+      <div class="cardgrid">
+        <button class="bigcard" data-action="pagar-boleto">
+          <span class="bigcard__ico"><svg class="ico"><use href="#i-barcode"></use></svg></span>
+          <strong>Pagar boleto</strong>
+          <small>Digite ou cole o código de barras</small>
+        </button>
+        <button class="bigcard" data-action="gerar-boleto">
+          <span class="bigcard__ico"><svg class="ico"><use href="#i-wallet"></use></svg></span>
+          <strong>Gerar boleto de depósito</strong>
+          <small>Adicione saldo pagando em qualquer banco</small>
+        </button>
+        <button class="bigcard" data-action="pix-enviar">
+          <span class="bigcard__ico"><svg class="ico"><use href="#i-pix"></use></svg></span>
+          <strong>Pagar com Pix</strong>
+          <small>Chave, QR Code ou copia e cola</small>
+        </button>
+      </div>
+
+      <section class="panel">
+        <header class="panel__head"><h2>Boletos gerados</h2></header>
+        <ul class="txlist" id="boletoList"></ul>
+      </section>
+    </section>
+
+    <!-- ---------- CARTÕES ---------- -->
+    <section class="view" id="view-cartoes" aria-labelledby="t-cartoes">
+      <div class="view__bar">
+        <div>
+          <h1 class="view__title" id="t-cartoes">Cartões</h1>
+          <p class="view__sub">Gerencie seus cartões físicos e virtuais.</p>
+        </div>
+        <button class="btn btn--primary" data-action="add-card"><svg class="ico ico--xs"><use href="#i-plus"></use></svg> Adicionar cartão</button>
+      </div>
+
+      <div class="carousel" id="cardCarousel"></div>
+
+      <div class="cardgrid cardgrid--2">
+        <section class="panel">
+          <header class="panel__head"><h2>Fatura atual</h2></header>
+          <p class="cc-sum__value" data-sensitive id="ccInvoice2">R$ 0,00</p>
+          <p class="cc-sum__limit">Fecha dia <b>28</b> · vence dia <b>05</b></p>
+          <div class="meter"><span id="ccMeterFill2"></span></div>
+          <p class="cc-sum__limit">Limite disponível <b data-sensitive id="ccAvailable2">R$ 0,00</b> de <b id="ccLimit2">R$ 0,00</b></p>
+          <div class="stack">
+            <button class="btn btn--primary btn--block" data-action="pagar-fatura">Pagar fatura</button>
+            <button class="btn btn--ghost btn--block" data-action="pagar-credito">Nova compra no crédito</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <header class="panel__head"><h2>Lançamentos do cartão</h2></header>
+          <ul class="txlist" id="ccList"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ---------- EXTRATO ---------- -->
+    <section class="view" id="view-extrato" aria-labelledby="t-extrato">
+      <h1 class="view__title" id="t-extrato">Extrato</h1>
+      <p class="view__sub">Todo o histórico da sua conta.</p>
+
+      <div class="filters">
+        <label class="search">
+          <svg class="ico ico--xs"><use href="#i-search"></use></svg>
+          <input type="search" id="searchTx" placeholder="Buscar por nome ou descrição" aria-label="Buscar no extrato">
+        </label>
+        <div class="chips" role="group" aria-label="Filtrar lançamentos">
+          <button class="chip is-active" data-filter="all">Tudo</button>
+          <button class="chip" data-filter="in">Entradas</button>
+          <button class="chip" data-filter="out">Saídas</button>
+          <button class="chip" data-filter="pix">Pix</button>
+          <button class="chip" data-filter="boleto">Boleto</button>
+          <button class="chip" data-filter="credito">Crédito</button>
+          <button class="chip" data-filter="debito">Débito</button>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="summary__item"><span>Entradas</span><b class="is-pos" data-sensitive id="sumIn">R$ 0,00</b></div>
+        <div class="summary__item"><span>Saídas</span><b class="is-neg" data-sensitive id="sumOut">R$ 0,00</b></div>
+        <div class="summary__item"><span>Lançamentos</span><b id="sumCount">0</b></div>
+      </div>
+
+      <section class="panel">
+        <ul class="txlist txlist--full" id="fullList"></ul>
+      </section>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ NAVEGAÇÃO INFERIOR (mobile) ============ -->
+<nav class="tabbar" aria-label="Navegação principal">
+  <button class="tabbar__item is-active" data-go="home"><svg class="ico"><use href="#i-home"></use></svg><span>Início</span></button>
+  <button class="tabbar__item" data-go="pix"><svg class="ico"><use href="#i-pix"></use></svg><span>Pix</span></button>
+  <button class="tabbar__item" data-go="pagar"><svg class="ico"><use href="#i-barcode"></use></svg><span>Pagar</span></button>
+  <button class="tabbar__item" data-go="cartoes"><svg class="ico"><use href="#i-card"></use></svg><span>Cartões</span></button>
+  <button class="tabbar__item" data-go="extrato"><svg class="ico"><use href="#i-list"></use></svg><span>Extrato</span></button>
+</nav>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal__head">
+      <button class="iconbtn modal__back" id="modalBack" type="button" hidden aria-label="Voltar"><svg class="ico"><use href="#i-back"></use></svg></button>
+      <h2 id="modalTitle">Título</h2>
+      <button class="iconbtn" data-close type="button" aria-label="Fechar"><svg class="ico"><use href="#i-close"></use></svg></button>
+    </header>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="./script.js"></script>
+</body>
+</html>
