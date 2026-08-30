@@ -1,17 +1,4 @@
-/* ==========================================================================
-   PayNow — script principal
-   Protótipo de frontend (Sprint 1). 
-   Atualizado: Busca de saldo dinâmico e salvamento no DynamoDB.
 
-   Índice:
-   1. Estado da aplicação
-   2. Utilitários (formatação, máscaras)
-   3. Validações (CPF, cartão/Luhn, validade, boleto/módulo 10)
-   4. Renderização das telas
-   5. Sistema de modal
-   6. Fluxos (Pix, transferência, boleto, cartões, depósito)
-   7. Eventos e inicialização
-   ========================================================================== */
 
 /* ============ 1. ESTADO ============ */
 
